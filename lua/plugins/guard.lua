@@ -59,7 +59,12 @@ return {
 
     -- ft("lua"):fmt("stylua")
 
-    ft("python"):fmt("isort")
+    ft("python"):fmt({
+      cmd = "ruff",
+      args = { "format", "--stdin-filename" },
+      stdin = true,
+      fname = true,
+    })
 
     ft("rust"):fmt({
       cmd = "/home/vladi/.cargo/bin/rustfmt",

@@ -271,19 +271,19 @@ vim.lsp.enable("racketls")
 -- })
 
 -- envlsp
--- vim.lsp.config(
---   "envlsp",
---   vim.tbl_deep_extend("force", base_config, {
---     cmd = { "envlsp" },  -- ensure bin/envlsp is on $PATH, or use an absolute path
---     filetypes = { "env" },
---     root_markers = { "env.schema.json", ".git" },
---   })
--- )
---
--- vim.lsp.enable("envlsp")
--- vim.api.nvim_create_autocmd("FileType", {
---   pattern = { "env" },
---   callback = function(args)
---     vim.lsp.start("envlsp")
---   end,
--- })
+vim.lsp.config(
+  "envlsp",
+  vim.tbl_deep_extend("force", base_config, {
+    cmd = { "envlsp" }, -- ensure bin/envlsp is on $PATH, or use an absolute path
+    filetypes = { "env" },
+    root_markers = { "env.schema.json", ".git" },
+  })
+)
+
+vim.lsp.enable("envlsp")
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "env" },
+  callback = function(args)
+    vim.lsp.start("envlsp")
+  end,
+})
